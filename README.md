@@ -17,6 +17,10 @@ The interface is PyQt5 with the Fusion style and a custom dark palette. The audi
 backend is `playbin` from GStreamer with `equalizer-10bands` as an audio filter and
 `autoaudiosink` as the output element.
 
+## Screenshot
+
+![Smart Audio Player main window](data/images/smart-audio-player.png)
+
 ## Features
 
 - Named playlists: create, rename, delete and switch; each keeps its own tracks and

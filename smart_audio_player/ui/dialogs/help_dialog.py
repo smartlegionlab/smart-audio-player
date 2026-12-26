@@ -74,11 +74,9 @@ def build_help_document() -> str:
             "Double-click plays the track inside the filtered view.",
             "The search field matches title, artist, album, genre, year and file name "
             "case-insensitively after a short typing delay.",
-            "The filter selector limits the view to all tracks, missing files, recently "
-            "added files or the hundred longest tracks.",
+            "The filter selector limits the view to all tracks or missing files.",
             "Multiple selection with `Ctrl` and `Shift` feeds every batch action.",
-            "The context menu plays, adds to the playlist, inspects, reveals or removes the selection "
-            "and can filter the view by the album or artist of the current track.",
+            "The context menu plays, inspects, reveals, reorders or removes the selection.",
         ]),
         heading("Playback"),
         table(
@@ -105,9 +103,10 @@ def build_help_document() -> str:
         ),
         heading("Playlist"),
         paragraph(
-            "The playlist panel is a tab of the workspace. The current entry is marked with "
-            "`>`. Double-click plays an entry immediately, the toolbar buttons move the "
-            "selection, remove entries, clear the playlist or export it to an M3U8 file."
+            "The playlist panel is the left side of the main window. The current entry "
+            "is marked with `>`. Double-click plays an entry immediately, the toolbar "
+            "buttons move the selection, remove entries, clear the playlist or export it "
+            "to an M3U8 file."
         ),
         heading("Equalizer"),
         paragraph(
@@ -154,8 +153,8 @@ def build_help_document() -> str:
             "not installed, or the file is damaged. Install the plugin packages of the "
             "distribution.",
             "**Empty playlist after restart** - the tracks are stored in the session "
-            "file; a folder removed from the disk is kept but its tracks are reported as "
-            "missing.",
+            "file; entries whose files no longer exist are skipped when the session is "
+            "restored, the remaining tracks keep their saved order.",
             "**Duplicate tracks** - the same folder added twice is ignored; use "
             "**Playlist -> Remove Duplicates** for the playlist.",
             "**Audio backend unavailable** - PyGObject or GStreamer is missing. Install "

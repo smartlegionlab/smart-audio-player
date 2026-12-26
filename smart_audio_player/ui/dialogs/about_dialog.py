@@ -32,8 +32,8 @@ def build_about_document() -> str:
         title(__app_name__, f"Version {__version__}  |  {__license__} license"),
         paragraph(
             "Desktop audio player for Linux. Reads audio files from user-selected "
-            "folders, reads the tags, manages named playlists and "
-            "playlist and controls playback through a GStreamer pipeline."
+            "folders, reads the tags, manages named playlists and controls playback "
+            "through a GStreamer pipeline."
         ),
         heading("Capabilities"),
         bullets([

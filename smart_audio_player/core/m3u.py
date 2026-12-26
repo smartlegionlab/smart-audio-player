@@ -39,7 +39,7 @@ def parse_playlist(path) -> List[str]:
     if not source.is_file():
         return []
     try:
-        raw = source.read_text(encoding="utf-8", errors="replace")
+        raw = source.read_text(encoding="utf-8-sig", errors="replace")
     except OSError:
         return []
     result = []

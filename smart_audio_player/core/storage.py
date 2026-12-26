@@ -52,6 +52,8 @@ def _clamp(value, low, high, default):
         number = float(value)
     except (TypeError, ValueError):
         return default
+    if number != number:
+        return default
     if number < low:
         return low
     if number > high:
@@ -72,6 +74,23 @@ def _clean_paths(values) -> List[str]:
             continue
         seen.add(candidate)
         result.append(candidate)
+    return result
+
+
+def _clean_ints(values, positive: bool = False) -> List[int]:
+    if not isinstance(values, (list, tuple)):
+        return []
+    result = []
+    for value in values:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            continue
+        try:
+            number = int(value)
+        except (OverflowError, ValueError):
+            continue
+        if positive and number <= 0:
+            continue
+        result.append(number)
     return result
 
 
@@ -120,11 +139,9 @@ class Settings:
             source = self.equalizer_gains if isinstance(self.equalizer_gains, dict) else {}
             gains[band] = float(_clamp(source.get(band, 0.0), GAIN_MIN, GAIN_MAX, 0.0))
         self.equalizer_gains = gains
-        sizes = [int(value) for value in self.splitter_sizes
-                 if isinstance(value, (int, float)) and value > 0]
+        sizes = _clean_ints(self.splitter_sizes, positive=True)
         self.splitter_sizes = sizes if len(sizes) == 2 else [820, 340]
-        self.table_columns = [int(value) for value in self.table_columns
-                              if isinstance(value, (int, float))]
+        self.table_columns = _clean_ints(self.table_columns)
         return self
 
     def to_dict(self) -> dict:

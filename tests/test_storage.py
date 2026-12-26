@@ -53,6 +53,35 @@ def test_settings_from_invalid_dict():
     assert Settings.from_dict({}).volume == 80
 
 
+def test_settings_accepts_broken_list_fields():
+    settings = Settings.from_dict({
+        "splitter_sizes": None,
+        "table_columns": "broken",
+    })
+    assert settings.splitter_sizes == [820, 340]
+    assert settings.table_columns == []
+
+
+def test_settings_drops_non_finite_list_values():
+    settings = Settings.from_dict({
+        "splitter_sizes": [float("inf"), float("nan")],
+        "table_columns": [True, "3", 4.5],
+    })
+    assert settings.splitter_sizes == [820, 340]
+    assert settings.table_columns == [4]
+
+
+def test_settings_replaces_nan_scalars():
+    settings = Settings.from_dict({
+        "volume": float("nan"),
+        "speed": float("nan"),
+        "equalizer_gains": {"band0": float("nan")},
+    })
+    assert settings.volume == 80
+    assert settings.speed == 1.0
+    assert settings.equalizer_gains["band0"] == 0.0
+
+
 def test_settings_store_roundtrip(tmp_path):
     store = SettingsStore(tmp_path / "settings.json")
     settings = Settings(volume=42, folders=["/music"], shuffle=True)
@@ -138,6 +167,13 @@ def test_parse_playlist_relative(tmp_path):
 
 def test_parse_playlist_missing(tmp_path):
     assert parse_playlist(tmp_path / "missing.m3u") == []
+
+
+def test_parse_playlist_ignores_utf8_bom(tmp_path):
+    playlist = tmp_path / "list.m3u8"
+    target = tmp_path / "song.mp3"
+    playlist.write_text(f"#EXTM3U\n{target}\n", encoding="utf-8-sig")
+    assert parse_playlist(playlist) == [str(target)]
 
 
 def test_paths_environment_override(config_dirs):

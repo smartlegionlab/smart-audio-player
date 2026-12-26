@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Alexander Suvorov. All rights reserved.
 # License: BSD 3-Clause, see LICENSE file.
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __app_name__ = "Smart Audio Player"
 __package_name__ = "smart-audio-player"
 __author__ = "Alexander Suvorov"

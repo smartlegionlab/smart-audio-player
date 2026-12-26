@@ -1,4 +1,4 @@
-# Smart Audio Player <sup>v0.1.1</sup>
+# Smart Audio Player <sup>v0.1.2</sup>
 
 [![Release](https://img.shields.io/github/v/release/smartlegionlab/smart-audio-player)](https://github.com/smartlegionlab/smart-audio-player/releases)
 [![Stars](https://img.shields.io/github/stars/smartlegionlab/smart-audio-player?style=flat)](https://github.com/smartlegionlab/smart-audio-player/stargazers)

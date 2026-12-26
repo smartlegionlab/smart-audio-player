@@ -1,3 +1,11 @@
 PyQt5>=5.15.9
 mutagen>=1.45
-PyGObject>=3.36
+
+# PyGObject is not installed with pip here: it is a C extension that needs the
+# GLib development files and the GStreamer typelibs of the distribution. The
+# python3-gi package of the system is used through a virtual environment created
+# with --system-site-packages (see README, "From source").
+#
+# Debian / Ubuntu: sudo apt install python3-gi gir1.2-gstreamer-1.0
+# Fedora:          sudo dnf install python3-gobject gstreamer1-plugins-good
+# Arch:            sudo pacman -S python-gobject gst-plugins-good

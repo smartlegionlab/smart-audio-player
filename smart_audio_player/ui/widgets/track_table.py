@@ -227,6 +227,7 @@ class TrackTable(QWidget):
     def set_tracks(self, tracks, current_path: str = ""):
         self._all_tracks = list(tracks)
         self._current_path = str(current_path or "")
+        self._checked_missing.clear()
         self._update_missing_state()
         self.apply_filters()
 

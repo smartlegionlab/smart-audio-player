@@ -100,6 +100,22 @@ def test_track_table_marks_current_track(qt_app):
     assert view.model.data(view.model.index(1, 0), _Qt.DisplayRole) == "2"
 
 
+def test_track_table_refreshes_missing_state(qt_app, tmp_path):
+    from smart_audio_player.ui.widgets.track_table import TrackTable
+
+    path = tmp_path / "song.mp3"
+    path.write_bytes(b"data")
+    track = Track(path=str(path))
+    table = TrackTable()
+    table.set_tracks([track])
+    assert not track.missing
+    path.unlink()
+    table.set_tracks([track])
+    assert track.missing is True
+    table.set_filter_mode("Missing files")
+    assert table.visible_tracks() == [track]
+
+
 def test_volume_slider_reaches_service(qt_app, monkeypatch):
     from smart_audio_player.core.storage import Settings
     from smart_audio_player.player import PlayerService

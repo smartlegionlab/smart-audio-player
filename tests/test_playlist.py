@@ -111,6 +111,13 @@ def test_playlist_insert_next():
     assert playlist.current_index == 1
 
 
+def test_playlist_insert_next_on_empty_sets_current():
+    playlist = Playlist()
+    playlist.insert_next([Track(path="/new.mp3")])
+    assert playlist.current_index == 0
+    assert playlist.current().path == "/new.mp3"
+
+
 def test_playlist_remove_before_current():
     playlist = Playlist()
     playlist.set_tracks(make_tracks(), start=2)

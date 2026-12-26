@@ -144,8 +144,11 @@ class PlaylistCollection:
             resolved = [tracks[path] for path in paths if path in tracks]
             playlist.set_tracks(resolved, 0)
             index = entry.get("current")
-            if isinstance(index, int) and 0 <= index < len(resolved):
-                playlist.set_index(index)
+            if isinstance(index, int) and not isinstance(index, bool) \
+                    and 0 <= index < len(paths):
+                resolved_index = playlist.index_of(paths[index])
+                if resolved_index >= 0:
+                    playlist.set_index(resolved_index)
             playlist.set_repeat_mode(str(entry.get("repeat") or "off"))
             playlist.set_shuffle(bool(entry.get("shuffle")))
             self._playlists[name] = playlist

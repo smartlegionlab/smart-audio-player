@@ -362,6 +362,18 @@ def test_engine_set_playlist_keeps_current_track(tmp_path):
     engine.set_playlist(tracks, 0)
     assert engine.current_track == tracks[0]
     assert engine.playlist.current_index == 0
+    assert audio.state == STOPPED
+
+
+def test_engine_set_playlist_replaces_playing_track(tmp_path):
+    engine, audio, _listener, tracks = make_engine(tmp_path)
+    engine.play_tracks(tracks, 0)
+    other_path = tmp_path / "other.mp3"
+    other_path.write_bytes(b"data")
+    other = [Track(path=str(other_path), title="Other")]
+    engine.set_playlist(other, 0)
+    assert engine.current_track == other[0]
+    assert audio.state == STOPPED
 
 
 def test_engine_empty_playlist_message(tmp_path):
@@ -435,3 +447,23 @@ def test_collection_payload_roundtrip(tmp_path):
     assert restored.names() == ["Playlist", "Empty"]
     assert len(restored.get("Playlist")) == 2
     assert restored.get("Empty").is_empty()
+
+
+def test_collection_keeps_current_after_missing_path(tmp_path):
+    from smart_audio_player.core.collection import PlaylistCollection
+
+    tracks = make_tracks(tmp_path, 2)
+    payload = {
+        "version": 2,
+        "active": "Main",
+        "playlists": [{
+            "name": "Main",
+            "paths": [str(tmp_path / "gone.mp3"), tracks[0].path, tracks[1].path],
+            "current": 1,
+            "repeat": "off",
+            "shuffle": False,
+        }],
+    }
+    collection = PlaylistCollection()
+    assert collection.load_payload(payload, {track.path: track for track in tracks})
+    assert collection.active().current() == tracks[0]

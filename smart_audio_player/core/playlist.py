@@ -131,6 +131,8 @@ class Playlist:
         insert_at = self._current + 1 if self._current >= 0 else 0
         for offset, track in enumerate(tracks):
             self._tracks.insert(insert_at + offset, track)
+        if self._current < 0:
+            self._current = insert_at
         self._history = [value + len(tracks) if value >= insert_at else value
                          for value in self._history]
         self._pool = []

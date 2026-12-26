@@ -203,6 +203,9 @@ class PlaybackEngine:
         playlist_index = self.playlist.index_of(items[index].path) if same_content else -1
         if playlist_index < 0:
             playlist_index = index
+        if not activate and self.audio.is_active \
+                and (not same_content or index != current):
+            self.stop()
         self.playlist.set_tracks(items, playlist_index)
         self._failures = 0
         if activate:
